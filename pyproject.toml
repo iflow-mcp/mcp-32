@@ -6,7 +6,7 @@ build-backend = "uv_build"
 module-name = "piwik_pro_mcp"
 
 [project]
-name = "piwik-pro-mcp"
+name = "iflow-mcp_PiwikPRO-piwik-pro-mcp"
 version = "0.2.0"
 description = "Piwik PRO MCP server"
 readme = "README.md"
@@ -14,13 +14,14 @@ authors = [
     {name = "Jarosław Zywert", email = "j.zywert@piwik.pro"},
 ]
 license = {text = "MIT"}
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 keywords = ["mcp", "piwik-pro", "analytics", "tag manager", "piwik", "piwik pro", "piwik pro analytics"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Libraries :: Python Modules",

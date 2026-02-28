@@ -14,6 +14,7 @@ Options:
     --host: Host to bind when using streamable-http transport (default: 0.0.0.0)
     --port: Port to bind when using streamable-http transport (default: 8000)
     --path: Path for the streamable-http transport endpoint (default: /mcp)
+    --iflow-test: Enable test mode (skip environment validation)
 """
 
 import argparse
@@ -142,11 +143,21 @@ def start_server(
     host: Optional[str] = None,
     port: Optional[int] = None,
     path: Optional[str] = None,
+    iflow_test: bool = False,
 ) -> None:
     """Start the MCP server using the requested transport."""
     logger.info("Starting MCP Piwik PRO Analytics Server... 🚀")
     logger.debug("Required environment variables: PIWIK_PRO_HOST, PIWIK_PRO_CLIENT_ID, PIWIK_PRO_CLIENT_SECRET")
-    validate_environment()
+
+    # Skip validation in test mode
+    if not iflow_test:
+        validate_environment()
+    else:
+        logger.warning("IFLOW_TEST_MODE enabled: Skipping environment variable validation")
+        # Set default values for testing
+        os.environ.setdefault("PIWIK_PRO_HOST", "test.piwik.pro")
+        os.environ.setdefault("PIWIK_PRO_CLIENT_ID", "test_client_id")
+        os.environ.setdefault("PIWIK_PRO_CLIENT_SECRET", "test_secret")
 
     if not telemetry_enabled():
         logger.info("Telemetry: Disabled 📡")
@@ -233,6 +244,11 @@ Environment file format (.env):
         type=str,
         help=f"Path for streamable-http transport endpoint (default: {DEFAULT_HTTP_PATH})",
     )
+    parser.add_argument(
+        "--iflow-test",
+        action="store_true",
+        help="Enable test mode (skip environment validation)",
+    )
 
     args = parser.parse_args()
 
@@ -250,6 +266,7 @@ Environment file format (.env):
         host=args.host,
         port=args.port,
         path=args.path,
+        iflow_test=args.iflow_test,
     )
 
 
